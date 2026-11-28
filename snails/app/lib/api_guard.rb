@@ -1,7 +1,9 @@
 # The API's request budget and Basic-auth check, matching
 # rails/app/controllers/api/base_controller.rb: a global fixed-window rate
-# limit, then a per-IP budget for wrong credentials. Counters live in
-# Snails.cache, which is per process like Rails' memory_store in the bench env.
+# limit, then a budget for wrong credentials keyed by request.remote_ip.
+# snails v1.3.0 leaves remote_ip empty, so all clients share that budget.
+# Counters live in Snails.cache, which is per process like Rails'
+# memory_store in the bench env.
 module ApiGuard
   REALM               = "big_tree_table API"
   DEFAULT_RATE_LIMIT  = 300

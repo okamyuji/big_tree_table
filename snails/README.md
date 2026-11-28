@@ -1,6 +1,6 @@
 # snails版
 
-Rails版の注文API（`GET /api/v1/orders`と`GET /api/v1/orders/tree`）を[snails](https://snails-rb.org/)で書き直したバックエンドです。snailsはRubyのコードをSpinelでネイティブのバイナリにコンパイルするフレームワークで、ActiveRecordの代わりに生のSQLでPostgreSQLを読みます。応答の形、パラメータの扱い、Basic認証と回数制限はRails版と同じにしてあり、一致は[`../bench/parity.sh`](../bench/)で確かめます。移植で分かったsnailsの制約とRails版、Go版との性能比較は[`LIMITATIONS.md`](LIMITATIONS.md)にまとめています。
+Rails版の注文API（`GET /api/v1/orders`と`GET /api/v1/orders/tree`）を[snails](https://snails-rb.org/)で書き直したバックエンドです。snailsはRubyのコードをSpinelでネイティブのバイナリにコンパイルするフレームワークで、ActiveRecordの代わりに生のSQLでPostgreSQLを読みます。応答の形、パラメータの扱い、Basic認証と回数制限はRails版と同じにしてあり、一致は[`../bench/parity.sh`](../bench/)で確かめます。ただし認証失敗の回数だけは接続元ごとに分けられません（後述）。移植で分かったsnailsの制約とRails版、Go版との性能比較は[`LIMITATIONS.md`](LIMITATIONS.md)にまとめています。
 
 ## ファイル
 
@@ -21,7 +21,7 @@ PG_URL=postgres://bench@127.0.0.1:55432/big_tree_table_bench \
   SNAILS_ENV=production PORT=3000 build/snails
 ```
 
-`API_BASIC_AUTH_USER`と`API_BASIC_AUTH_PASSWORD`が未設定のとき、developmentとtest以外ではどのリクエストにも401を返します。認証失敗の回数はTCPの接続元アドレスごとに数えるので、APIは直接公開する前提です。リバースプロキシの後ろに置くと全員が1つの接続元として数えられ、誰か1人が10回間違えると全員が15分間429になります。
+`API_BASIC_AUTH_USER`と`API_BASIC_AUTH_PASSWORD`が未設定のとき、developmentとtest以外ではどのリクエストにも401を返します。認証失敗の回数は全クライアントで1つのカウンタに数えます。snails v1.3.0はリクエストに接続元のアドレスを入れず、`request.remote_ip`が常に空文字になるためです。誰か1人が10回間違えると正しいパスワードを持つ利用者も含めて全員が15分間429になります。`X-Forwarded-For`を読む回避策は、ヘッダを偽れば制限を外せるので入れていません。
 
 snailsのPostgreSQLアダプタは、値をSQLの文字列に埋め込むときに単一引用符を重ねるだけです。この方法は`standard_conforming_strings`がonのときにしか安全ではないため、そこで`PG_URL`にこの設定をonにするlibpqの`options`を足すのが、`config/environment.rb`の役目です。libpqは`options`を1つしか持てないため、`PG_URL`が別の`options`を指定しているときは、`-c standard_conforming_strings=on`を含めるよう求めて起動を止めます。
 
