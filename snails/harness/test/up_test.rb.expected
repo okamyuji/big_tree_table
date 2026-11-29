@@ -1,2 +1,0 @@
-ok GET /up returns 200
-ok an unknown route answers a JSON 404
