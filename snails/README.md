@@ -39,3 +39,5 @@ psql postgres://bench@127.0.0.1:55432/big_tree_table_bench \
   -c 'ALTER DATABASE big_tree_table_snails_test SET standard_conforming_strings = off'
 PG_URL=postgres://bench@127.0.0.1:55432/big_tree_table_snails_test bin/test
 ```
+
+CIはsnails版の`bin/test`も`../bench/parity.sh`も実行しません。snails版、Rails版、Go版のどれかのAPIを変えたときは、この2つをローカル環境で実行してください。Rails版や依存の更新でsnails版の応答がずれても、CIは失敗しないためです。
