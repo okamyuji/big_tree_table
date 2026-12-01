@@ -14,7 +14,7 @@ overrides:
   "undici@>=7.0.0 <7.29.0": "^7.29.0"
   "js-yaml@>=4.0.0 <4.3.2": "4.3.2"
   "@babel/core@<7.29.6": "^7.29.6"
-  "ws@>=8.0.0 <8.21.0": "^8.21.0"
+  "ws@>=8.0.0 <8.23.0": "^8.23.0"
   "postcss@<8.5.23": "8.5.23"
   "nanoid@<3.3.17": "^3.3.17"
   "tinypool@<2.1.2": "2.1.2"
@@ -64,6 +64,6 @@ verifyStoreIntegrity: true
 # 3つは `pnpm exec vp migrate` でそろえて上げる（Dependabot の対象外）。
 # migrate は minimumReleaseAgeExclude と peerDependencyRules.allowAny を足すので、差分を見て消す。
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@1.3.0
-  vitest: 5.0.5
-  vite-plus: 1.3.0
+  vite: npm:@voidzero-dev/vite-plus-core@1.6.0
+  vitest: 5.1.0
+  vite-plus: 1.6.0

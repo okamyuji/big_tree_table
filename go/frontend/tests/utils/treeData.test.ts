@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { collectExpandableNodeIds, flattenVisibleTree } from "../../src/utils/treeData";
 import type { OrderTreeNode } from "../../src/types/tree";
 
