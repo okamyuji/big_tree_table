@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vite-plus/test";
 import { renderHook, act, waitFor } from "@testing-library/react";
 import { useTableData } from "../../src/hooks/useTableData";
 

@@ -1,4 +1,4 @@
-/// <reference types="vitest/config" />
+/// <reference types="vite-plus/test/config" />
 import { defineConfig } from "vite-plus";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
