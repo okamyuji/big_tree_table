@@ -42,9 +42,9 @@ jobs:
   # the reusable test-mysql job runs MySQL with MYSQL_ALLOW_EMPTY_PASSWORD
   # and sets only DB_HOST, while this repo's config/database.yml defaults
   # DB_PASSWORD to "password". workflow_call also gives no way to inject
-  # RAILS_ENV/DB_* env, Node 24 (needed by bin/quality's build step), or the
-  # MySQL client libraries — and bin/quality already bundles rubocop/brakeman/
-  # audit, which rails-ci.yml would run a second time in separate jobs.
+  # RAILS_ENV/DB_* env or Node 24 (needed by bin/quality's build step) — and
+  # bin/quality already bundles rubocop/brakeman/audit, which rails-ci.yml
+  # would run a second time in separate jobs.
   quality:
     name: rubocop · sorbet · brakeman · audit · tests · build
     runs-on: ubuntu-latest
@@ -71,10 +71,10 @@ jobs:
       DB_PASSWORD: password
       CI: "true"
 
+    # The runner image already ships mysql-client and libmysqlclient-dev
+    # (runner-images install-mysql.sh). On the ubuntu-26.04 image, apt-get
+    # update fetches no Ubuntu archive index, so installing them fails there.
     steps:
-      - name: Install MySQL client
-        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y default-libmysqlclient-dev default-mysql-client
-
       - uses: actions/checkout@v7
 
       - name: Set up Ruby
