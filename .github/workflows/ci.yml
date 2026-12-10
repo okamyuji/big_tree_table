@@ -72,8 +72,8 @@ jobs:
       CI: "true"
 
     # The runner image already ships mysql-client and libmysqlclient-dev
-    # (runner-images install-mysql.sh). On the ubuntu-26.04 image, apt-get
-    # update fetches no Ubuntu archive index, so installing them fails there.
+    # (runner-images install-mysql.sh). Installing them with apt-get fails on
+    # runners whose ubuntu.sources is empty (actions/runner-images#15501).
     steps:
       - uses: actions/checkout@v7
 
